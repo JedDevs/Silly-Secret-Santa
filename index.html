@@ -1,96 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silly Secret Santa</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--ink:#2b2033;--red:#e23b4e;--red-d:#b8243a;--green:#2f8f5b;--green-d:#1f6a42;--gold:#f6b93b;--line:#f0dfe2;--mute:#6b5a70}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{background:#dff1fb;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
-h1,h2,.tag,.btn{font-family:Fredoka,Nunito,system-ui,sans-serif}
-.app{position:relative;height:100%;min-height:600px;overflow:hidden;background:linear-gradient(#d6ecfa 0%,#eef7fc 45%,#fdf3f4 100%)}
-.garland{position:absolute;top:0;left:0;width:100%;height:84px;z-index:3;pointer-events:none}
-.sun{position:absolute;right:7%;top:240px;width:96px;height:96px;border-radius:50%;overflow:hidden;background:#fff3c4;box-shadow:0 0 0 20px rgba(255,243,196,.5);cursor:pointer}
-.sun img{display:block;width:100%;height:100%;object-fit:cover;opacity:.2;filter:sepia(1) saturate(2.4) hue-rotate(-6deg) brightness(1.12);mix-blend-mode:multiply;transition:opacity .4s}
-.sun:hover img,.sun.peek img{opacity:.95;filter:none;mix-blend-mode:normal}
-.scene{position:absolute;left:0;right:0;bottom:0;height:min(44%,420px);width:100%}
-.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(160,190,215,.35);animation:fall linear infinite;pointer-events:none;z-index:1}
-@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
-.view{position:absolute;inset:0;z-index:4;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:96px max(5vw,16px) 0;text-align:center;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,transform .45s,visibility 0s .45s}
-.view.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .1s,transform .45s .1s}
-.view.on button,.view.on .card,.view.on .invite{pointer-events:auto}
-.snap .view,.snap .stage,.snap .foot{transition:none}
-.splash{padding-bottom:44px}
-.invite{width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;overflow:hidden;text-align:center}
-.invite h1{margin:clamp(4px,3vh,32px) 0 18px;font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.02em;color:var(--red);font-weight:700;text-wrap:balance;text-shadow:0 3px 0 #fff}
-.invite p{margin:0 auto 10px;max-width:34em;font-weight:600;text-wrap:pretty}
-.invite .msg{margin:18px auto 22px;padding-top:16px;border-top:2px dashed #c3d8e6;font-weight:800;color:var(--green-d)}
-.invite .cap{color:var(--mute)}
-.inv-body{min-height:0;overflow-y:auto}
-.invite .btn{flex:none}
-.btn{border:0;background:var(--red);color:#fff;font-size:21px;font-weight:600;padding:14px 34px;border-radius:999px;min-height:54px;cursor:pointer;box-shadow:0 5px 0 var(--red-d);transition:transform .12s,box-shadow .12s,opacity .2s}
-.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 var(--red-d)}
-.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.card{width:min(440px,100%);background:#fff;border:2px solid var(--line);border-radius:26px;padding:26px clamp(18px,4vw,30px) 22px;box-shadow:0 8px 0 rgba(184,36,58,.08)}
-.card h2{margin:0 0 4px;font-size:clamp(28px,4vw,36px);line-height:1.05;font-weight:600}
-.card .hint{margin:0 0 18px;color:var(--mute)}
-.card .hint strong{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
-.pick-wrap{position:relative;margin:0 0 20px}
-.pick-wrap::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:3px solid var(--green-d);border-bottom:3px solid var(--green-d);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-select{width:100%;appearance:none;-webkit-appearance:none;font:600 20px Fredoka,Nunito,sans-serif;color:var(--ink);background:#fffaf5;border:2px solid var(--line);border-radius:16px;padding:13px 48px 13px 18px;min-height:56px;cursor:pointer}
-select:hover{border-color:var(--green)}
-.card .btn{width:100%}
-.result{margin-top:4px;opacity:0;transform:scale(.9);transition:opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
-.result.show{opacity:1;transform:none;pointer-events:auto}
-.hint-card{width:min(460px,100%);margin:0 auto 18px;background:#fff;border:3px solid var(--gold);border-radius:20px;padding:14px 20px 16px;text-align:left;box-shadow:0 6px 0 rgba(184,36,58,.12)}
-.hint-card h3{margin:0 0 4px;font:600 19px/1.2 Fredoka,Nunito,sans-serif;color:var(--green-d)}
-.hint-card p{margin:0;font-size:17px;line-height:1.5}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.stage{position:absolute;left:50%;bottom:max(calc(min(44%,420px)*.08),40px);transform:translate(-50%,140%);width:clamp(170px,26vw,250px);z-index:5;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
-.stage.in{transform:translate(-50%,0)}
-.gift{width:100%;aspect-ratio:1/1;transform-origin:50% 90%}
-.gift svg{width:100%;height:100%;overflow:visible}
-.gift .lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:100px 70px}
-.gift.wobble{animation:wobble .45s ease-in-out infinite}
-.gift.open .lid{transform:translate(-30px,-60px) rotate(-24deg)}
-@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) translateY(-3px)}75%{transform:rotate(5deg) translateY(-3px)}}
-.tag{position:absolute;left:50%;bottom:62%;transform:translateX(-50%) scale(0);transform-origin:50% 100%;background:#fff;border:3px solid var(--gold);border-radius:16px;padding:6px 20px 8px;white-space:nowrap;text-align:center;box-shadow:0 5px 0 rgba(184,36,58,.15);transition:transform .35s cubic-bezier(.3,1.6,.5,1);z-index:2}
-.tag.show{transform:translateX(-50%) scale(1)}
-.tag small{display:block;font:800 13px/1.3 Nunito,sans-serif;color:var(--green-d)}
-.tag b{display:block;font-size:clamp(26px,3.4vw,34px);line-height:1.1;color:var(--red);font-weight:700}
-.tag.final b{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
-@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
-.foot{position:absolute;left:0;right:0;bottom:8px;z-index:6;margin:0;text-align:center;font-size:14px;font-weight:700;color:#7d8fa0;transition:opacity .4s}
-.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:9;animation:drop linear forwards}
-@keyframes drop{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r))}}
-@media(max-width:600px){.invite h1{margin-bottom:12px}.invite p{font-size:16px}.invite .btn{width:100%}}
-@media(max-width:700px){#snowman{transform:translate(790px,375px) scale(.75)}}
-@media(max-width:900px){.sun{width:56px;height:56px;top:56px;right:10px;box-shadow:0 0 0 10px rgba(255,243,196,.5)}}
-@media(max-height:680px){.view{padding-top:84px}}
-@media(prefers-reduced-motion:reduce){.flake{display:none}.gift.wobble,.confetti{animation:none}.view,.stage{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silly Secret Santa</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/data.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
 <div class="app">
-  <div class="sun" id="sun" aria-hidden="true"><img src="nathan.png" alt=""></div>
+
+  <!-- ============ Scenery ============ -->
+
+  <div class="sun" id="sun" aria-hidden="true">
+    <img src="assets/nathan.png" alt="">
+  </div>
+
   <svg class="garland" viewBox="0 0 1200 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-    <defs><g id="bulb"><path d="M-3-4h6v4h-6z" fill="#7a6a6f"/><ellipse cx="0" cy="8" rx="7" ry="10"/></g></defs>
-    <path d="M-10 6 Q150 64 300 16 Q450 68 600 18 Q750 68 900 16 Q1050 64 1210 6" stroke="#4a3b4f" stroke-width="2.5" fill="none"/>
-    <g id="lights"></g>
+    <defs>
+      <g id="bulb">
+        <path d="M-3-4h6v4h-6z" fill="#7a6a6f"/>
+        <ellipse cx="0" cy="8" rx="7" ry="10"/>
+      </g>
+    </defs>
+    <path d="M-10 6 Q150 64 300 16 Q450 68 600 18 Q750 68 900 16 Q1050 64 1210 6"
+          stroke="#4a3b4f" stroke-width="2.5" fill="none"/>
+    <g id="lights"><!-- bulbs added by effects.js --></g>
   </svg>
 
+  <!-- Extra-wide viewBox so wide screens crop the sides, not the far trees -->
   <svg class="scene" viewBox="0 0 2400 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4fa"/><stop offset="1" stop-color="#d8e9f3"/></linearGradient>
-      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef5fa"/></linearGradient>
+      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eaf4fa"/>
+        <stop offset="1" stop-color="#d8e9f3"/>
+      </linearGradient>
+      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#eef5fa"/>
+      </linearGradient>
       <g id="tree">
         <ellipse cx="0" cy="2" rx="38" ry="7" fill="#cfe2ee"/>
         <rect x="-7" y="-22" width="14" height="24" rx="3" fill="#8a5a3c"/>
@@ -102,87 +59,129 @@ select:hover{border-color:var(--green)}
         <path d="M-30-80 Q-14-70 0-76 Q14-70 30-80 L36-68 Q0-58-36-68Z" fill="#fff" opacity=".9"/>
       </g>
     </defs>
+
     <g transform="translate(600 0)">
-    <path d="M-600 210 Q-300 160 0 230 Q180 150 380 200 T760 180 T1200 190 Q1500 150 1800 210 V440 H-600Z" fill="url(#hillA)"/>
-    <g opacity=".75">
-      <use href="#tree" transform="translate(150 215) scale(.55)"/>
-      <use href="#tree" transform="translate(215 200) scale(.45)"/>
-      <use href="#tree" transform="translate(470 200) scale(.4)"/>
-      <use href="#tree" transform="translate(860 192) scale(.5)"/>
-      <use href="#tree" transform="translate(1110 198) scale(.55)"/>
-      <use href="#tree" transform="translate(1160 202) scale(.4)"/>
-      <use href="#tree" transform="translate(-170 214) scale(.5)"/>
-      <use href="#tree" transform="translate(-430 196) scale(.45)"/>
-      <use href="#tree" transform="translate(1430 190) scale(.5)"/>
-      <use href="#tree" transform="translate(1660 204) scale(.45)"/>
-    </g>
-    <path d="M-600 320 Q-300 280 0 330 Q250 270 520 310 T1200 300 Q1500 270 1800 320 V440 H-600Z" fill="url(#hillB)"/>
-    <use href="#tree" transform="translate(-140 372) scale(1)"/>
-    <use href="#tree" transform="translate(-400 352) scale(.8)"/>
-    <use href="#tree" transform="translate(1390 362) scale(.85)"/>
-    <use href="#tree" transform="translate(1630 380) scale(1.1)"/>
-    <use href="#tree" transform="translate(70 370) scale(1.15)"/>
-    <use href="#tree" transform="translate(200 360) scale(.85)"/>
-    <use href="#tree" transform="translate(395 322) scale(.6)"/>
-    <use href="#tree" transform="translate(1135 372) scale(1.2)"/>
-    <g id="snowman" transform="translate(900 365)">
-      <ellipse cx="0" cy="8" rx="56" ry="10" fill="#d8e9f3"/>
-      <circle cx="0" cy="-30" r="44" fill="#fff"/><path d="M30-62 A44 44 0 0 1 30 2 A50 50 0 0 0 30-62Z" fill="#e3eef6"/>
-      <circle cx="0" cy="-100" r="32" fill="#fff"/><path d="M22-124 A32 32 0 0 1 22-76 A36 36 0 0 0 22-124Z" fill="#e3eef6"/>
-      <circle cx="-10" cy="-106" r="4" fill="#2b2033"/><circle cx="10" cy="-106" r="4" fill="#2b2033"/>
-      <path d="M0-98 L28-93 L0-90Z" fill="#f58a3c"/>
-      <circle cx="-17" cy="-94" r="5" fill="#f7b2bd"/><circle cx="17" cy="-94" r="5" fill="#f7b2bd"/>
-      <path d="M-30-76 Q0-62 30-76 L32-66 Q0-52-32-66Z" fill="#e23b4e"/><path d="M14-68 l10 34 l-14 2 l-6-34Z" fill="#b8243a"/>
-      <path d="M-28-150 h56 v8 h-56z" fill="#2b2033"/><path d="M-18-178 h36 v30 h-36z" fill="#2b2033"/><path d="M-18-156 h36 v5 h-36z" fill="#e23b4e"/>
-      <circle cx="0" cy="-42" r="4" fill="#2b2033"/><circle cx="0" cy="-24" r="4" fill="#2b2033"/>
-      <path d="M-40-50 L-86-82 M-70-72 l-6-14 M-70-72 l-14-2" stroke="#8a5a3c" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <path d="M40-50 L84-74" stroke="#8a5a3c" stroke-width="5" stroke-linecap="round"/>
-    </g>
+      <!-- Far hill and trees -->
+      <path d="M-600 210 Q-300 160 0 230 Q180 150 380 200 T760 180 T1200 190 Q1500 150 1800 210 V440 H-600Z" fill="url(#hillA)"/>
+      <g opacity=".75">
+        <use href="#tree" transform="translate(-430 196) scale(.45)"/>
+        <use href="#tree" transform="translate(-170 214) scale(.5)"/>
+        <use href="#tree" transform="translate(150 215) scale(.55)"/>
+        <use href="#tree" transform="translate(215 200) scale(.45)"/>
+        <use href="#tree" transform="translate(470 200) scale(.4)"/>
+        <use href="#tree" transform="translate(860 192) scale(.5)"/>
+        <use href="#tree" transform="translate(1110 198) scale(.55)"/>
+        <use href="#tree" transform="translate(1160 202) scale(.4)"/>
+        <use href="#tree" transform="translate(1430 190) scale(.5)"/>
+        <use href="#tree" transform="translate(1660 204) scale(.45)"/>
+      </g>
+
+      <!-- Near hill and trees -->
+      <path d="M-600 320 Q-300 280 0 330 Q250 270 520 310 T1200 300 Q1500 270 1800 320 V440 H-600Z" fill="url(#hillB)"/>
+      <use href="#tree" transform="translate(-400 352) scale(.8)"/>
+      <use href="#tree" transform="translate(-140 372) scale(1)"/>
+      <use href="#tree" transform="translate(70 370) scale(1.15)"/>
+      <use href="#tree" transform="translate(200 360) scale(.85)"/>
+      <use href="#tree" transform="translate(395 322) scale(.6)"/>
+      <use href="#tree" transform="translate(1135 372) scale(1.2)"/>
+      <use href="#tree" transform="translate(1390 362) scale(.85)"/>
+      <use href="#tree" transform="translate(1630 380) scale(1.1)"/>
+
+      <!-- Snowman -->
+      <g id="snowman" transform="translate(900 365)">
+        <ellipse cx="0" cy="8" rx="56" ry="10" fill="#d8e9f3"/>
+        <!-- body -->
+        <circle cx="0" cy="-30" r="44" fill="#fff"/>
+        <path d="M30-62 A44 44 0 0 1 30 2 A50 50 0 0 0 30-62Z" fill="#e3eef6"/>
+        <circle cx="0" cy="-42" r="4" fill="#2b2033"/>
+        <circle cx="0" cy="-24" r="4" fill="#2b2033"/>
+        <!-- head -->
+        <circle cx="0" cy="-100" r="32" fill="#fff"/>
+        <path d="M22-124 A32 32 0 0 1 22-76 A36 36 0 0 0 22-124Z" fill="#e3eef6"/>
+        <circle cx="-10" cy="-106" r="4" fill="#2b2033"/>
+        <circle cx="10" cy="-106" r="4" fill="#2b2033"/>
+        <path d="M0-98 L28-93 L0-90Z" fill="#f58a3c"/>
+        <circle cx="-17" cy="-94" r="5" fill="#f7b2bd"/>
+        <circle cx="17" cy="-94" r="5" fill="#f7b2bd"/>
+        <!-- scarf -->
+        <path d="M-30-76 Q0-62 30-76 L32-66 Q0-52-32-66Z" fill="#e23b4e"/>
+        <path d="M14-68 l10 34 l-14 2 l-6-34Z" fill="#b8243a"/>
+        <!-- hat -->
+        <path d="M-28-150 h56 v8 h-56z" fill="#2b2033"/>
+        <path d="M-18-178 h36 v30 h-36z" fill="#2b2033"/>
+        <path d="M-18-156 h36 v5 h-36z" fill="#e23b4e"/>
+        <!-- arms -->
+        <path d="M-40-50 L-86-82 M-70-72 l-6-14 M-70-72 l-14-2" stroke="#8a5a3c" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M40-50 L84-74" stroke="#8a5a3c" stroke-width="5" stroke-linecap="round"/>
+      </g>
     </g>
   </svg>
 
+  <!-- ============ View 1: the invitation ============ -->
+
   <section class="view splash on" id="v-splash" aria-labelledby="t-splash">
     <div class="invite">
-      <div class="inv-body">
-      <h1 id="t-splash">You are cordially invited to a girly Christmas</h1>
-      <p>5:30pm till late, Saturday 19th December.</p>
-      <p>Bring a sleeping bag and camping mattress for the night. I have pillows, two sofas, a spare duvet and a sleeping bed as backup.</p>
-      <p>There'll be picky bits and drinks, plus arts and crafts, Jeopardy!, mini pool and table tennis.</p>
-      <p class="msg">Bring your Secret Santa gift <span class="cap">(£20 max)</span>, any food or drink you fancy (Christmas baking appreciated!) and your best Christmas jumper for a cosy night in.</p>
+      <div class="invite-body">
+        <h1 id="t-splash">You are cordially invited to a girly Christmas</h1>
+        <p>5:30pm till late, Saturday 19th December.</p>
+        <p>Bring a sleeping bag and camping mattress for the night. I have pillows, two sofas, a spare duvet and a sleeping bed as backup.</p>
+        <p>There'll be picky bits and drinks, plus arts and crafts, Jeopardy!, mini pool and table tennis.</p>
+        <p class="msg">
+          Bring your Secret Santa gift <span class="cap">(£20 max)</span>, any food or drink you fancy
+          (Christmas baking appreciated!) and your best Christmas jumper for a cosy night in.
+        </p>
       </div>
       <button class="btn" id="start">Find my Secret Santa</button>
     </div>
   </section>
+
+  <!-- ============ View 2: "Who are you?" ============ -->
 
   <section class="view" id="v-pick" aria-labelledby="t-pick">
     <form class="card" id="pickForm">
       <h2 id="t-pick">Who are you?</h2>
       <p class="hint">Pick your name. <strong>No peeking at anyone else's!</strong></p>
       <div class="pick-wrap">
-        <select id="who" aria-label="Your name" required><option value="">Choose your name…</option></select>
+        <select id="who" aria-label="Your name" required>
+          <option value="">Choose your name…</option>
+          <!-- names added by app.js -->
+        </select>
       </div>
       <button class="btn" id="go" type="submit" disabled>Generate my Secret Santa</button>
     </form>
   </section>
 
+  <!-- ============ View 3: the reveal ============ -->
+
   <section class="view" id="v-reveal" aria-label="Your Secret Santa">
-    <p class="sr" id="sr" aria-live="polite"></p>
+    <p class="sr" id="announce" aria-live="polite"></p>
     <div class="result" id="result">
-      <div class="hint-card" id="hint" hidden><h3>A little hint</h3><p id="hintText"></p></div>
+      <div class="hint-card" id="hint" hidden>
+        <h3>A little hint</h3>
+        <p id="hintText"></p>
+      </div>
       <button class="btn" id="again">Hide and start over</button>
     </div>
   </section>
 
+  <!-- The present sits outside the views so it can rise up from the snow -->
   <div class="stage" id="stage" aria-hidden="true">
-    <div class="tag" id="tag"><small id="tagLabel">Hmm, let me think…</small><b id="tagName">?</b></div>
+    <div class="tag" id="tag">
+      <small id="tagLabel">Hmm, let me think…</small>
+      <b id="tagName">?</b>
+    </div>
     <div class="gift" id="gift">
       <svg viewBox="0 0 200 200">
         <ellipse cx="100" cy="192" rx="86" ry="10" fill="#cfe2ee"/>
+        <!-- box -->
         <rect x="26" y="78" width="148" height="112" rx="10" fill="#e23b4e"/>
         <rect x="120" y="78" width="54" height="112" rx="10" fill="#c82d42"/>
         <rect x="88" y="78" width="24" height="112" fill="#f6b93b"/>
         <rect x="88" y="78" width="10" height="112" fill="#ffd36b"/>
-        <circle cx="56" cy="120" r="6" fill="#fff" opacity=".55"/><circle cx="62" cy="158" r="4" fill="#fff" opacity=".55"/><circle cx="146" cy="140" r="5" fill="#fff" opacity=".4"/>
+        <circle cx="56" cy="120" r="6" fill="#fff" opacity=".55"/>
+        <circle cx="62" cy="158" r="4" fill="#fff" opacity=".55"/>
+        <circle cx="146" cy="140" r="5" fill="#fff" opacity=".4"/>
+        <!-- lid and bow -->
         <g class="lid">
           <rect x="16" y="52" width="168" height="34" rx="8" fill="#ef5266"/>
           <rect x="120" y="52" width="64" height="34" rx="8" fill="#d6384d"/>
@@ -196,166 +195,7 @@ select:hover{border-color:var(--green)}
   </div>
 
   <p class="foot" id="foot">Made with tinsel by a nerd</p>
+
 </div>
-
-<script>
-{
-  const NAMES = ["Amber","Diego","Idris","Imogen","Isobel","Jack","Kat","Leo","Robin","Sam","Tamzin","Theo","Will"];
-  const SHOW = { Sam: "Sam Gibbs" };
-  const nm = n => SHOW[n] || n;
-  const HINTS = {
-    Amber: "Amber has just welcomed a new baby, so a little treat or some pampering would be lovely.",
-    Will: "Will loves tattoos, earrings and rings, and drives a BMW.",
-    Sam: "Sam lectures in game development, loves indie games and rings, and has a soft spot for the Teletubbies.",
-    Idris: "Idris is a big fan of Renaissance fairs, Merlin and Doctor Who.",
-    Diego: "Diego is 27, Italian, loves a good gag gift and is a big horror fan."
-  };
-  const PAIRS = JSON.parse(atob("=0nIzlmcklkI6IybnVWaEJCLi82ZllGRiojIsxWaXJCLi4Wai9mUiojItF2UiwiIyVmYtFkI6ICdhtkIsIibppXbhRlI6Iibld2btlkIsIyblhGViojIvVGTiwiIrNWYKJiOiwWZi92cJJCLiwGbpdlI6IibpJ2bSJCLi0WYTJiOiMXayRWSiwiI0F2SiojIyVmYtFkIsIibld2btlkI6IyblhGViwiIvVGTiojIrNWYKJCLiwWZi92cJJiOi4Wa61WYUJye".split("").reverse().join("")));
-  // personal links: the page URL plus #code opens straight to that person's reveal
-  const LINKS = {"amber-dda0":"Amber","idris-0ab8":"Idris","imogen-fcf4":"Imogen","isobel-85a8":"Isobel","jack-eb64":"Jack","kat-e16a":"Kat","leo-64bc":"Leo","robin-cc55":"Robin","sam-99e5":"Sam","tamzin-ffa6":"Tamzin","theo-026e":"Theo","will-dc4f":"Will","diego-2779":"Diego"};
-  const COLS = ["#e23b4e","#2f8f5b","#f6b93b","#5bb6e8","#ff8fa3"];
-  const $ = id => document.getElementById(id);
-  const sel = $("who"), go = $("go"), gift = $("gift"), stage = $("stage"), tag = $("tag"), tagName = $("tagName"), tagLabel = $("tagLabel"), result = $("result"), foot = $("foot");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  let busy = false, current = "v-splash", mine = null;
-
-  // the Wilhelm scream plays as the lid pops; it is primed on the click so phones allow it
-  const scream = new Audio("wilhelm.mp3");
-  scream.preload = "auto";
-  function primeScream() {
-    try {
-      scream.muted = true;
-      const p = scream.play();
-      if (p) p.then(() => { scream.pause(); scream.currentTime = 0; scream.muted = false; }).catch(() => { scream.muted = false; });
-    } catch (e) {}
-  }
-  function playScream() {
-    try { scream.muted = false; scream.currentTime = 0; const p = scream.play(); if (p) p.catch(() => {}); } catch (e) {}
-  }
-
-  sel.insertAdjacentHTML("beforeend", NAMES.map(n => `<option value="${n}">${nm(n)}</option>`).join(""));
-  sel.addEventListener("change", () => { go.disabled = !sel.value; });
-
-  function show(id) {
-    const snap = id !== "v-splash" || current === "v-pick";
-    current = id;
-    app.classList.toggle("snap", snap);
-    for (const v of document.querySelectorAll(".view")) v.classList.toggle("on", v.id === id);
-    foot.style.opacity = id === "v-reveal" ? 0 : 1;
-    stage.classList.toggle("in", id === "v-reveal");
-    void app.offsetWidth;
-    app.classList.remove("snap");
-    const f = document.querySelector(`#${id} button:not(:disabled), #${id} select`);
-    if (f) setTimeout(() => f.focus({ preventScroll: true }), 450);
-  }
-
-  // fairy light bulbs along the garland
-  const segs = [[-10,6,150,64,300,16],[300,16,450,68,600,18],[600,18,750,68,900,16],[900,16,1050,64,1210,6]];
-  const pts = [];
-  for (const [x0,y0,x1,y1,x2,y2] of segs) for (let t = .1; t < 1; t += .2) {
-    const u = 1 - t;
-    pts.push([u*u*x0 + 2*u*t*x1 + t*t*x2, u*u*y0 + 2*u*t*y1 + t*t*y2]);
-  }
-  $("lights").innerHTML = pts.map((p, i) => `<use href="#bulb" fill="${COLS[i % COLS.length]}" transform="translate(${p[0].toFixed(0)} ${p[1].toFixed(0)})"/>`).join("");
-
-  // snowfall
-  const app = document.querySelector(".app");
-  let seed = 7;
-  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  if (!calm) for (let i = 0; i < 46; i++) {
-    const f = document.createElement("i");
-    f.className = "flake";
-    const s = 4 + rnd() * 7;
-    f.style.cssText = `left:${rnd()*100}%;width:${s}px;height:${s}px;opacity:${.6+rnd()*.4};animation-duration:${8+rnd()*9}s;animation-delay:${-rnd()*17}s;--dx:${(rnd()-.5)*80}px`;
-    app.appendChild(f);
-  }
-
-  function confetti() {
-    if (calm) return;
-    for (let i = 0; i < 90; i++) {
-      const c = document.createElement("i");
-      c.className = "confetti";
-      c.style.cssText = `left:${Math.random()*100}vw;background:${COLS[i % COLS.length]};animation-duration:${2.2+Math.random()*2}s;animation-delay:${Math.random()*.4}s;--dx:${(Math.random()-.5)*200}px;--r:${Math.random()*900}deg`;
-      document.body.appendChild(c);
-      setTimeout(() => c.remove(), 5000);
-    }
-  }
-
-  async function reveal(me) {
-    busy = true;
-    primeScream();
-    const answer = PAIRS[me];
-    const pool = NAMES.filter(n => n !== me);
-    result.classList.remove("show");
-    gift.classList.remove("open");
-    tag.classList.remove("final", "show");
-    $("sr").textContent = "";
-    tagName.textContent = "?";
-    tagLabel.textContent = "Hmm, let me think…";
-    show("v-reveal");
-    await wait(calm ? 100 : 600);
-    gift.classList.add("wobble");
-    await wait(calm ? 200 : 1300);
-    gift.classList.remove("wobble");
-    gift.classList.add("open");
-    playScream();
-    await wait(250);
-    tag.classList.add("show");
-
-    // the "deciding" reel: names flick past and slow down
-    const steps = calm ? 3 : 26;
-    let last = "";
-    for (let i = 0; i < steps; i++) {
-      let n;
-      do n = pool[Math.floor(Math.random() * pool.length)]; while (n === last || (n === answer && i > steps - 4));
-      last = n;
-      tagName.textContent = nm(n);
-      await wait(55 + (i ** 2) * 0.55);
-    }
-    await wait(calm ? 100 : 400);
-    tagName.textContent = nm(answer);
-    $("sr").textContent = `You are buying for ${nm(answer)}. ${HINTS[answer] || ""}`;
-    $("hint").hidden = !HINTS[answer];
-    $("hintText").textContent = HINTS[answer] || "";
-    tagLabel.textContent = "You're buying for";
-    tag.classList.add("final");
-    confetti();
-    await wait(calm ? 0 : 500);
-    result.classList.add("show");
-    $("again").focus({ preventScroll: true });
-    busy = false;
-  }
-
-  $("sun").addEventListener("click", e => e.currentTarget.classList.toggle("peek"));
-  function readLink() {
-    let h = "";
-    try { h = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase(); } catch (e) {}
-    mine = LINKS[h] || null;
-    $("start").textContent = mine ? `${nm(mine)}, find your Secret Santa` : "Find my Secret Santa";
-  }
-  readLink();
-  addEventListener("hashchange", () => { if (!busy) readLink(); });
-
-  $("start").addEventListener("click", () => {
-    if (busy) return;
-    if (mine) reveal(mine); else show("v-pick");
-  });
-  $("pickForm").addEventListener("submit", e => {
-    e.preventDefault();
-    if (sel.value && !busy) reveal(sel.value);
-  });
-  $("again").addEventListener("click", () => {
-    if (busy) return;
-    result.classList.remove("show");
-    tag.classList.remove("show", "final");
-    gift.classList.remove("open");
-    stage.classList.remove("in");
-    sel.value = "";
-    go.disabled = true;
-    show("v-splash");
-  });
-}
-</script>
 </body>
 </html>
