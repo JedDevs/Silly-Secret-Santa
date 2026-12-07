@@ -8,12 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: cute, cosy, playful
-   IDEA a festive greeting card come to life, turning its pages: cover, "who are you?", the present
-   PICTURE one snowy hill scene with trees, a snowman and fairy lights that stays put while the sky above changes per step
-   COLOUR icy sky + snow white, berry red leads, pine green supports, gold accent
-   TYPE Fredoka display + Nunito text
-   LAYOUT one-screen app: garland at top, step content in the sky, hills along the bottom; the present lands centre-stage on the reveal */
 :root{color-scheme:light;--ink:#2b2033;--red:#e23b4e;--red-d:#b8243a;--green:#2f8f5b;--green-d:#1f6a42;--gold:#f6b93b;--line:#f0dfe2;--mute:#6b5a70}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -36,6 +30,7 @@ h1,h2,.tag,.btn{font-family:Fredoka,Nunito,system-ui,sans-serif}
 .invite h1{margin:0 0 16px;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;color:var(--red);font-weight:700;text-wrap:balance}
 .invite p{margin:0 0 12px}
 .invite .msg{margin:16px 0 18px;padding-top:14px;border-top:2px dashed var(--line);font-weight:700}
+.invite .cap{color:var(--mute)}
 .inv-body{min-height:0;overflow-y:auto}
 .invite .btn{width:100%;flex:none}
 .btn{border:0;background:var(--red);color:#fff;font-size:21px;font-weight:600;padding:14px 34px;border-radius:999px;min-height:54px;cursor:pointer;box-shadow:0 5px 0 var(--red-d);transition:transform .12s,box-shadow .12s,opacity .2s}
@@ -151,7 +146,7 @@ select:hover{border-color:var(--green)}
       <p>5:30pm till late, Saturday 19th December.</p>
       <p>Bring a sleeping bag and camping mattress for the night. I have pillows, two sofas, a spare duvet and a sleeping bed as backup.</p>
       <p>There'll be picky bits and drinks, plus arts and crafts, Jeopardy!, mini pool and table tennis.</p>
-      <p class="msg">Bring your Secret Santa gift, any food or drink you fancy (Christmas baking appreciated!) and your best Christmas jumper for a cosy night in.</p>
+      <p class="msg">Bring your Secret Santa gift <span class="cap">(£25 max)</span>, any food or drink you fancy (Christmas baking appreciated!) and your best Christmas jumper for a cosy night in.</p>
       </div>
       <button class="btn" id="start">Find my Secret Santa</button>
     </div>
