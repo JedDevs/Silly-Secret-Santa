@@ -26,13 +26,13 @@ h1,h2,.tag,.btn{font-family:Fredoka,Nunito,system-ui,sans-serif}
 .view.on button,.view.on .card,.view.on .invite{pointer-events:auto}
 .snap .view,.snap .stage,.snap .foot{transition:none}
 .splash{padding-bottom:44px}
-.invite{width:min(580px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:3px solid var(--gold);border-radius:24px;padding:24px clamp(18px,4vw,32px) 26px;text-align:left;box-shadow:0 8px 0 rgba(184,36,58,.1)}
-.invite h1{margin:0 0 16px;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;color:var(--red);font-weight:700;text-wrap:balance}
-.invite p{margin:0 0 12px}
-.invite .msg{margin:16px 0 18px;padding-top:14px;border-top:2px dashed var(--line);font-weight:700}
+.invite{width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;overflow:hidden;text-align:center}
+.invite h1{margin:clamp(4px,3vh,32px) 0 18px;font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.02em;color:var(--red);font-weight:700;text-wrap:balance;text-shadow:0 3px 0 #fff}
+.invite p{margin:0 auto 10px;max-width:34em;font-weight:600;text-wrap:pretty}
+.invite .msg{margin:18px auto 22px;padding-top:16px;border-top:2px dashed #c3d8e6;font-weight:800;color:var(--green-d)}
 .invite .cap{color:var(--mute)}
 .inv-body{min-height:0;overflow-y:auto}
-.invite .btn{width:100%;flex:none}
+.invite .btn{flex:none}
 .btn{border:0;background:var(--red);color:#fff;font-size:21px;font-weight:600;padding:14px 34px;border-radius:999px;min-height:54px;cursor:pointer;box-shadow:0 5px 0 var(--red-d);transition:transform .12s,box-shadow .12s,opacity .2s}
 .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 var(--red-d)}
 .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
@@ -70,8 +70,9 @@ select:hover{border-color:var(--green)}
 .foot{position:absolute;left:0;right:0;bottom:8px;z-index:6;margin:0;text-align:center;font-size:14px;font-weight:700;color:#7d8fa0;transition:opacity .4s}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:9;animation:drop linear forwards}
 @keyframes drop{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r))}}
-@media(max-width:600px){.invite{padding:18px 18px 20px}.invite h1{margin-bottom:12px}.invite p{font-size:16px}}
-@media(max-width:700px){#snowman{transform:translate(790px,375px) scale(.75)}.sun{width:72px;height:72px;top:auto;bottom:calc(min(44%,420px) + 14px);right:6%;box-shadow:0 0 0 14px rgba(255,243,196,.5)}}
+@media(max-width:600px){.invite h1{margin-bottom:12px}.invite p{font-size:16px}.invite .btn{width:100%}}
+@media(max-width:700px){#snowman{transform:translate(790px,375px) scale(.75)}}
+@media(max-width:900px){.sun{width:56px;height:56px;top:56px;right:10px;box-shadow:0 0 0 10px rgba(255,243,196,.5)}}
 @media(max-height:680px){.view{padding-top:84px}}
 @media(prefers-reduced-motion:reduce){.flake{display:none}.gift.wobble,.confetti{animation:none}.view,.stage{transition:none}}
 </style>
