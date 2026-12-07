@@ -199,18 +199,19 @@ select:hover{border-color:var(--green)}
 
 <script>
 {
-  const NAMES = ["Amber","Idris","Imogen","Isobel","Jack","Kat","Leo","Robin","Sam","Tamzin","Theo","Will"];
+  const NAMES = ["Amber","Diego","Idris","Imogen","Isobel","Jack","Kat","Leo","Robin","Sam","Tamzin","Theo","Will"];
   const SHOW = { Sam: "Sam Gibbs" };
   const nm = n => SHOW[n] || n;
   const HINTS = {
     Amber: "Amber has just welcomed a new baby, so a little treat or some pampering would be lovely.",
     Will: "Will loves tattoos, earrings and rings, and drives a BMW.",
     Sam: "Sam lectures in game development, loves indie games and rings, and has a soft spot for the Teletubbies.",
-    Idris: "Idris is a big fan of Renaissance fairs, Merlin and Doctor Who."
+    Idris: "Idris is a big fan of Renaissance fairs, Merlin and Doctor Who.",
+    Diego: "Diego is 27, Italian, loves a good gag gift and is a big horror fan."
   };
-  const PAIRS = JSON.parse(atob("==QfiMXayRWSiojIsxWaXJCLi4Wai9mUiojItF2UiwiIyVmYtFkI6ICdhtkIsIibppXbhRlI6Iibld2btlkIsIyblhGViojIvVGTiwiIrNWYKJiOiwWZi92cJJCLiwGbpdlI6IibpJ2bSJCLi0WYTJiOiMXayRWSiwiI0F2SiojIyVmYtFkIsIibld2btlkI6IyblhGViwiIvVGTiojIrNWYKJCLiwWZi92cJJiOi4Wa61WYUJye".split("").reverse().join("")));
+  const PAIRS = JSON.parse(atob("=0nIzlmcklkI6IybnVWaEJCLi82ZllGRiojIsxWaXJCLi4Wai9mUiojItF2UiwiIyVmYtFkI6ICdhtkIsIibppXbhRlI6Iibld2btlkIsIyblhGViojIvVGTiwiIrNWYKJiOiwWZi92cJJCLiwGbpdlI6IibpJ2bSJCLi0WYTJiOiMXayRWSiwiI0F2SiojIyVmYtFkIsIibld2btlkI6IyblhGViwiIvVGTiojIrNWYKJCLiwWZi92cJJiOi4Wa61WYUJye".split("").reverse().join("")));
   // personal links: the page URL plus #code opens straight to that person's reveal
-  const LINKS = {"amber-dda0":"Amber","idris-0ab8":"Idris","imogen-fcf4":"Imogen","isobel-85a8":"Isobel","jack-eb64":"Jack","kat-e16a":"Kat","leo-64bc":"Leo","robin-cc55":"Robin","sam-99e5":"Sam","tamzin-ffa6":"Tamzin","theo-026e":"Theo","will-dc4f":"Will"};
+  const LINKS = {"amber-dda0":"Amber","idris-0ab8":"Idris","imogen-fcf4":"Imogen","isobel-85a8":"Isobel","jack-eb64":"Jack","kat-e16a":"Kat","leo-64bc":"Leo","robin-cc55":"Robin","sam-99e5":"Sam","tamzin-ffa6":"Tamzin","theo-026e":"Theo","will-dc4f":"Will","diego-2779":"Diego"};
   const COLS = ["#e23b4e","#2f8f5b","#f6b93b","#5bb6e8","#ff8fa3"];
   const $ = id => document.getElementById(id);
   const sel = $("who"), go = $("go"), gift = $("gift"), stage = $("stage"), tag = $("tag"), tagName = $("tagName"), tagLabel = $("tagLabel"), result = $("result"), foot = $("foot");
